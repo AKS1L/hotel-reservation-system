@@ -1,0 +1,4 @@
+RewriteEngine On
+
+# Redirect /hotel/room-reservation to /hotel/public/room-reservation.html
+RewriteRule ^room_reservation$ public/room_reservation.html [L]

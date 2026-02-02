@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Operations - Hotel Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                Hotel Manager
+            </h1>
+            <p>Admin Dashboard</p>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/hotel/admin/dashboard" class="nav-link">
+                        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="7" height="9" x="3" y="3" rx="1"/>
+                            <rect width="7" height="5" x="14" y="3" rx="1"/>
+                            <rect width="7" height="9" x="14" y="12" rx="1"/>
+                            <rect width="7" height="5" x="3" y="16" rx="1"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/hotel/admin/rooms" class="nav-link">
+                        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/>
+                            <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/>
+                            <path d="M12 4v6"/>
+                            <path d="M2 14h20"/>
+                        </svg>
+                        Rooms
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/hotel/admin/reservations" class="nav-link">
+                        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                            <line x1="16" x2="16" y1="2" y2="6"/>
+                            <line x1="8" x2="8" y1="2" y2="6"/>
+                            <line x1="3" x2="21" y1="10" y2="10"/>
+                        </svg>
+                        Reservations
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/hotel/admin/today" class="nav-link active">
+                        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Today's Operations
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="logout-section">
+            <a href="/hotel/admin/login" class="logout-link" onclick="sessionStorage.clear()">
+                <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" x2="9" y1="12" y2="12"/>
+                </svg>
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Today's Operations</h1>
+            <p id="currentDate">Saturday, January 31, 2026</p>
+        </div>
+
+        <!-- Quick Stats for Today -->
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 40px;">
+            <div class="stat-card success">
+                <div class="stat-header">
+                    <span class="stat-label">Expected Arrivals</span>
+                    <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <div class="stat-value" id="arrivalsCount"></div>
+            </div>
+
+            <div class="stat-card warning">
+                <div class="stat-header">
+                    <span class="stat-label">Expected Departures</span>
+                    <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                    </svg>
+                </div>
+                <div class="stat-value" id="departuresCount">3</div>
+            </div>
+        </div>
+
+        <!-- Today's Arrivals -->
+        <div class="table-container" style="margin-bottom: 40px;">
+            <div class="table-header">
+                <h2>Today's Arrivals</h2>
+                <div class="alert alert-info" style="margin: 0; padding: 10px 15px;">
+                    <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    Check-in guests as they arrive
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Client</th>
+                        <th>Contact</th>
+                        <th>Room</th>
+                        <th>Guests</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="arrivalsTable">
+                    <!-- Arrivals will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Today's Departures -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Today's Departures</h2>
+                <div class="alert alert-warning" style="margin: 0; padding: 10px 15px;">
+                    <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    Process check-outs before 12:00 PM
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Contact</th>
+                        <th>Room</th>
+                        <th>Guests</th>
+                        <th>Check-in Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="departuresTable">
+                    <!-- Departures will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Check if logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        // Set current date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', options);
+
+        // Object to store today's arrivals and departures
+        let todayReservations = { arrivals: [], departures: [] };
+
+        // Load arrivals table
+        function loadArrivals(arrivals) {
+            const tbody = document.getElementById('arrivalsTable');
+            const pendingCount = arrivals.filter(a => a.status === 'reserved').length;
+            document.getElementById('arrivalsCount').textContent = pendingCount;
+
+            tbody.innerHTML = arrivals.map(arr => {
+                let actionBtn = '';
+                if (arr.status === 'reserved') {
+                    actionBtn = `<button class="btn btn-success btn-sm" onclick="checkInArrival(${arr.id})">Check-in</button>`;
+                } else if (arr.status === 'checked_in') {
+                    actionBtn = '<span style="color: #047857; font-weight: 600;">✓ Checked In</span>';
+                } else if (arr.status === 'no_show') {
+                    actionBtn = '<span style="color: #d97706; font-weight: 600;">⚠ No Show</span>';
+                }
+
+                return `
+                    <tr>
+                        <td><strong>${arr.time || ''}</strong></td>
+                        <td><strong>${arr.client}</strong></td>
+                        <td>${arr.email}<br>${arr.phone}</td>
+                        <td>${arr.room}</td>
+                        <td>${arr.guests} ${arr.guests === 1 ? 'guest' : 'guests'}</td>
+                        <td>${arr.status.replace('_', ' ').toUpperCase()}</td>
+                        <td>${actionBtn}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Load departures table
+        function loadDepartures(departures) {
+            const tbody = document.getElementById('departuresTable');
+            const pendingCount = departures.filter(d => d.status === 'checked_in').length;
+            document.getElementById('departuresCount').textContent = pendingCount;
+
+            tbody.innerHTML = departures.map(dep => {
+                let actionBtn = '';
+                if (dep.status === 'checked_in') {
+                    actionBtn = `<button class="btn btn-primary btn-sm" onclick="checkOutDeparture(${dep.id})">Check-out</button>`;
+                } else if (dep.status === 'checked_out') {
+                    actionBtn = '<span style="color: #047857; font-weight: 600;">✓ Checked Out</span>';
+                }
+
+                return `
+                    <tr>
+                        <td>${dep.client}</td>
+                        <td>${dep.email}<br>${dep.phone}</td>
+                        <td>${dep.room}</td>
+                        <td>${dep.guests} ${dep.guests === 1 ? 'guest' : 'guests'}</td>
+                        <td>${new Date(dep.checkInDate).toLocaleDateString()}</td>
+                        <td>${dep.status.replace('_', ' ').toUpperCase()}</td>
+                        <td>${actionBtn}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Check-in API
+        function checkInArrival(id) {
+            fetch('/hotel/admin/managing_today/update_reservation_status.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `id=${id}&status=checked_in`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Guest checked in successfully!');
+                    fetchTodayReservations();
+                } else {
+                    alert('Failed to check in: ' + data.message);
+                }
+            });
+        }
+
+        // Check-out API
+        function checkOutDeparture(id) {
+            fetch('/hotel/admin/managing_today/update_reservation_status.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `id=${id}&status=checked_out`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Guest checked out successfully!');
+                    fetchTodayReservations();
+                } else {
+                    alert('Failed to check out: ' + data.message);
+                }
+            });
+        }
+
+        // Fetch today's reservations from backend
+        function fetchTodayReservations() {
+            fetch('/hotel/admin/managing_today/get_todays_operations.php')
+            .then(res => res.json())
+            .then(data => {
+                todayReservations = data;
+                loadArrivals(todayReservations.arrivals);
+                loadDepartures(todayReservations.departures);
+            })
+            .catch(err => console.error('Error fetching today\'s operations:', err));
+        }
+
+        // Initial load
+        fetchTodayReservations();
+    </script>
+
+
+</body>
+</html>

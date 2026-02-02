@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Rewrite /hotel/admin/rooms to /hotel/admin/managing_rooms/rooms.html
+RewriteRule ^dashboard$ managing_dashboard/dashboard.html [L]
+RewriteRule ^rooms$ managing_rooms/rooms.html [L]
+RewriteRule ^reservations$ managing_reservations/reservations.html [L]
+RewriteRule ^today$ managing_today/today.html [L]
+
+RewriteRule ^login$ login.html [L]

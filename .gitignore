@@ -1,0 +1,10 @@
+# Ignore database password
+config/database.php
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
